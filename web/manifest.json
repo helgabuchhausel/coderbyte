@@ -1,0 +1,238 @@
+[
+  {
+    "category": "Math & Logic",
+    "examples": [
+      {
+        "label": "3 pairs",
+        "value": "3"
+      },
+      {
+        "label": "0 pairs",
+        "value": "0"
+      },
+      {
+        "label": "5 pairs",
+        "value": "5"
+      }
+    ],
+    "file": "bracket_combination.py",
+    "function": "BracketCombinations",
+    "id": "bracket_combination",
+    "input": {
+      "label": "Number of parenthesis pairs",
+      "max": 200,
+      "min": 0,
+      "placeholder": "e.g. 3",
+      "type": "integer"
+    },
+    "output_format": {
+      "kind": "number",
+      "unit": "valid arrangement(s)"
+    },
+    "summary": "Counts how many valid ways pairs of parentheses can be properly matched.",
+    "title": "Valid Bracket Arrangements"
+  },
+  {
+    "category": "Text Validation",
+    "examples": [
+      {
+        "label": "Balanced",
+        "value": "(hello (world))"
+      },
+      {
+        "label": "Unbalanced",
+        "value": "(coder)(byte))"
+      },
+      {
+        "label": "No brackets",
+        "value": "hello world"
+      }
+    ],
+    "file": "bracket_matcher.py",
+    "function": "BracketMatcher",
+    "id": "bracket_matcher",
+    "input": {
+      "label": "Text to check",
+      "max_length": 5000,
+      "placeholder": "e.g. (hello (world))",
+      "type": "string"
+    },
+    "output_format": {
+      "false_label": "Unbalanced",
+      "kind": "boolean_map",
+      "true_label": "Balanced",
+      "truthy": [
+        "1"
+      ]
+    },
+    "summary": "Checks whether every opening '(' has a matching closing ')' in the right order.",
+    "title": "Parentheses Balance Checker"
+  },
+  {
+    "category": "Text Validation",
+    "examples": [
+      {
+        "label": "Valid",
+        "value": "u__hello_world123"
+      },
+      {
+        "label": "Too short",
+        "value": "aa_"
+      },
+      {
+        "label": "Ends with _",
+        "value": "valid_name_"
+      }
+    ],
+    "file": "codeland_username_validation.py",
+    "function": "CodelandUsernameValidation",
+    "id": "codeland_username_validation",
+    "input": {
+      "label": "Username",
+      "max_length": 100,
+      "placeholder": "e.g. u__hello_world123",
+      "type": "string"
+    },
+    "output_format": {
+      "false_label": "Invalid Username",
+      "kind": "boolean_map",
+      "true_label": "Valid Username",
+      "truthy": [
+        "true"
+      ]
+    },
+    "summary": "Checks if a username is 4–25 characters, starts with a letter, uses only letters/numbers/underscores, and does not end with an underscore.",
+    "title": "Username Validator"
+  },
+  {
+    "category": "Math & Logic",
+    "examples": [
+      {
+        "label": "4!",
+        "value": "4"
+      },
+      {
+        "label": "8!",
+        "value": "8"
+      },
+      {
+        "label": "0!",
+        "value": "0"
+      }
+    ],
+    "file": "first_factorial.py",
+    "function": "FirstFactorial",
+    "id": "first_factorial",
+    "input": {
+      "label": "Whole number (0 to 170)",
+      "max": 170,
+      "min": 0,
+      "placeholder": "e.g. 8",
+      "type": "integer"
+    },
+    "output_format": {
+      "kind": "number",
+      "unit": ""
+    },
+    "summary": "Multiplies a whole number by every positive whole number below it (for example, 4! = 4 × 3 × 2 × 1 = 24).",
+    "title": "Factorial Calculator"
+  },
+  {
+    "category": "Text Tools",
+    "examples": [
+      {
+        "label": "With punctuation",
+        "value": "fun&!! time"
+      },
+      {
+        "label": "Normal sentence",
+        "value": "I love dogs"
+      },
+      {
+        "label": "Tie (first wins)",
+        "value": "cat dog fox"
+      }
+    ],
+    "file": "longest_word.py",
+    "function": "LongestWord",
+    "id": "longest_word",
+    "input": {
+      "label": "Sentence",
+      "max_length": 5000,
+      "placeholder": "e.g. fun&!! time",
+      "type": "string"
+    },
+    "output_format": {
+      "kind": "text"
+    },
+    "summary": "Finds the longest word in any sentence while ignoring punctuation and symbols.",
+    "title": "Longest Word Finder"
+  },
+  {
+    "category": "Pattern Matching",
+    "examples": [
+      {
+        "label": "Passing",
+        "value": "arrb6???4xxbl5???eee5"
+      },
+      {
+        "label": "Failing",
+        "value": "aa6?9"
+      },
+      {
+        "label": "No sum-to-10 pairs",
+        "value": "acc?7??sss?3rr1??????5"
+      }
+    ],
+    "file": "question_marks.py",
+    "function": "QuestionsMarks",
+    "id": "question_marks",
+    "input": {
+      "label": "Text with digits and '?'",
+      "max_length": 5000,
+      "placeholder": "e.g. arrb6???4xxbl5???eee5",
+      "type": "string"
+    },
+    "output_format": {
+      "false_label": "Does Not Pass",
+      "kind": "boolean_map",
+      "true_label": "Passes Rule",
+      "truthy": [
+        "true"
+      ]
+    },
+    "summary": "Checks whether every pair of adjacent digits that add up to 10 has exactly three '?' symbols between them.",
+    "title": "Question Marks Rule Checker"
+  },
+  {
+    "category": "Text Tools",
+    "examples": [
+      {
+        "label": "Greeting",
+        "value": "Hello World!"
+      },
+      {
+        "label": "Palindrome",
+        "value": "racecar"
+      },
+      {
+        "label": "Numbers",
+        "value": "12345"
+      }
+    ],
+    "file": "string_reverse.py",
+    "function": "FirstReverse",
+    "id": "string_reverse",
+    "input": {
+      "label": "Text to reverse",
+      "max_length": 5000,
+      "placeholder": "e.g. Hello World!",
+      "type": "string"
+    },
+    "output_format": {
+      "kind": "text"
+    },
+    "summary": "Flips any word or sentence backwards, character by character.",
+    "title": "Text Reverser"
+  }
+]

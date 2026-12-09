@@ -26,7 +26,7 @@ This repository includes clean, optimized Python solutions for foundational data
 
 ### Prerequisites
 
-* Python 3.7+ installed on your system.
+* Python 3.8+ installed on your system (Python 3.10+ recommended).
 
 ### Executing a Solution
 
@@ -53,9 +53,61 @@ python bracket_combination.py
 
 ---
 
+## 🌐 Interactive Web Showcase (Netlify + Pyodide)
+
+All root `.py` solutions can be run directly in a web browser by non-technical users without duplicating any solution code. The **Dark Telemetry** frontend ([`index.html`](./index.html), [`web/styles.css`](./web/styles.css), [`web/app.js`](./web/app.js)) loads Pyodide (WebAssembly Python) and executes the original root `.py` files via an AST-safe loader ([`web/runner.py`](./web/runner.py)) that strips top-level `input()`, `print()`, and `__main__` guards without modifying the source scripts.
+
+- **Repository Intro Header**: Displays the solution summary, dynamic challenge count, runtime details, and license.
+- **Interactive Runner**: Live search, category filter pills, clickable example presets, strict input validation, and formatted output banners.
+- **Live Source Viewer**: Fetches and renders each original root `.py` file with syntax highlighting.
+
+### Project Structure
+
+```text
+.
+├── *.py                     # Original Coderbyte Python solutions (single source of truth)
+├── index.html               # Dark Telemetry showcase entry point
+├── netlify.toml             # Netlify build, headers, and 404 route rules
+├── scripts/
+│   └── build_manifest.py    # AST auto-discovery generator for web/manifest.json
+├── tests/
+│   └── test_showcase.py     # Unit & integration tests for runner and manifest builder
+└── web/
+    ├── app.js               # Pyodide runtime, UI state, validation, syntax highlighter
+    ├── catalog.json         # Non-technical titles, summaries, bounds, and examples
+    ├── manifest.json        # Generated manifest merged from root *.py + catalog.json
+    ├── runner.py            # AST sanitizer and safe input/output runner
+    └── styles.css           # Dark Telemetry theme styles
+```
+
+### Local Preview
+
+```bash
+python scripts/build_manifest.py
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000` in your browser.
+
+### Adding a New Solution
+
+1. Add your `.py` solution file to the repository root.
+2. (Optional) Add non-technical labels and examples in [`web/catalog.json`](./web/catalog.json).
+3. Regenerate the manifest: `python scripts/build_manifest.py`.
+
+### Deploying to Netlify
+
+[`netlify.toml`](./netlify.toml) is pre-configured to run `python3 scripts/build_manifest.py`, publish `.`, serve root `/*.py` files as `text/plain; charset=utf-8`, and block `/tests/*`, `/scripts/*`, and `/*.zip` with `404` redirects. Connect the repository in Netlify or drag-and-drop the folder to deploy.
+
+---
+
 ## 🧪 Testing
 
-To test all solution files or extend test coverage, Python's built-in `unittest` module or `pytest` can be used.
+To run the automated test suite for the showcase runner and manifest generator:
+
+```bash
+pytest -v
+```
 
 ---
 

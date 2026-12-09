@@ -1,2 +1,25 @@
+# Editor settings
 .vscode/settings.json
-*.pyc
+
+# Python caches & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing & virtual environments
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Local Netlify CLI state
+.netlify/
+
+# Design export archives
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db

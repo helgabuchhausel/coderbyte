@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coderbyte Python Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./web/styles.css" />
+    <script
+      id="pyodide-script"
+      src="https://cdn.jsdelivr.net/pyodide/v0.27.5/full/pyodide.js"
+      async
+    ></script>
+    <script src="./web/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="repo-intro">
+          <h1>Coderbyte Python Solutions</h1>
+          <p class="repo-intro-text">
+            A collection of clean, optimized Python 3 solutions to Coderbyte coding challenges—spanning string manipulation, input validation, pattern matching, and combinatorics. Select any challenge below to test it interactively with your own inputs or inspect the original source code.
+          </p>
+          <div class="repo-meta" aria-label="Repository highlights">
+            <span class="repo-chip"><span id="repo-tool-count">7</span> Solutions</span>
+            <span class="repo-chip">Python 3 · Stdlib Only</span>
+            <span class="repo-chip">MIT License</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar" aria-label="Tool directory">
+          <div class="sidebar-card">
+            <div class="search-wrap">
+              <label class="sr-only" for="tool-search">Search tools</label>
+              <span class="search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <input
+                id="tool-search"
+                class="search-input"
+                type="search"
+                placeholder="Search tools..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div
+              id="category-pills"
+              class="category-pills"
+              role="tablist"
+              aria-label="Filter by category"
+            ></div>
+
+            <nav aria-label="Available Python tools">
+              <ul id="tool-list" class="tool-list"></ul>
+            </nav>
+            <p id="tool-list-empty" class="empty-note hidden">No tools match your search.</p>
+          </div>
+        </aside>
+
+        <section class="workspace" aria-live="polite">
+          <div id="workspace-loading" class="workspace-card">
+            <p class="muted">Loading tools…</p>
+          </div>
+
+          <article id="workspace-card" class="workspace-card hidden">
+            <div class="workspace-head">
+              <span id="tool-category-badge" class="category-badge"></span>
+              <h2 id="tool-title"></h2>
+              <p id="tool-summary" class="tool-summary"></p>
+            </div>
+
+            <div id="examples-section" class="examples-section hidden">
+              <span class="section-label">Try an example:</span>
+              <div id="example-chips" class="example-chips"></div>
+            </div>
+
+            <form id="runner-form" class="runner-form" novalidate>
+              <div class="field-group">
+                <label id="tool-input-label" class="field-label" for="tool-input"></label>
+                <div class="input-row">
+                  <input id="tool-input" class="tool-input" autocomplete="off" />
+                  <button id="run-button" class="run-button" type="submit">
+                    Run Tool
+                  </button>
+                </div>
+                <p id="input-hint" class="input-hint"></p>
+              </div>
+            </form>
+
+            <div id="result-banner" class="result-banner hidden" role="region" aria-label="Result">
+              <div class="result-header">
+                <span id="result-badge" class="result-badge"></span>
+                <span id="result-meta" class="result-meta"></span>
+              </div>
+              <div id="result-value" class="result-value"></div>
+            </div>
+
+            <div class="workspace-divider" aria-hidden="true"></div>
+
+            <div class="code-viewer">
+              <div class="code-viewer-header">
+                <h3 class="code-viewer-title">View Original Python Code</h3>
+                <code id="source-filename" class="filename-badge"></code>
+              </div>
+              <div class="code-container">
+                <pre class="code-block"><code id="source-code">Select a tool to load its source code.</code></pre>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
